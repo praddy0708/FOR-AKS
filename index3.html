@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Aks | 20 Months</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@200;400&display=swap');
+
+        :root {
+            --gold: #d4af37;
+            --rose: #ff4d6d;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body, html {
+            margin: 0; padding: 0; background: #050505; color: #f0f0f0;
+            font-family: 'Poppins', sans-serif; overflow-x: hidden; cursor: none; /* Hide cursor for custom glitter */
+        }
+
+        /* CUSTOM GLITTER CURSOR */
+        #cursor-trail {
+            position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+        }
+        .sparkle {
+            position: absolute; width: 4px; height: 4px; background: var(--gold);
+            border-radius: 50%; pointer-events: none; box-shadow: 0 0 10px var(--gold);
+        }
+
+        /* BACKGROUND ELEMENTS */
+        .bg-layer {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a0a0a 0%, #050505 100%);
+            z-index: -2;
+        }
+
+        /* RANDOM STICKERS */
+        .sticker {
+            position: fixed; opacity: 0.2; z-index: -1; pointer-events: none; filter: sepia(1);
+        }
+
+        /* MUSIC CONTROLLER */
+        .music-player {
+            position: fixed; bottom: 20px; left: 20px; z-index: 3000;
+            background: var(--glass); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); padding: 10px 15px;
+            border-radius: 50px; display: flex; align-items: center; gap: 10px;
+            font-size: 0.7rem; color: var(--gold); cursor: pointer;
+        }
+
+        /* ENTRANCE GATE */
+        #gate {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 2000;
+            transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+
+        .monogram {
+            font-family: 'Playfair Display', serif; font-size: 9rem;
+            color: transparent; -webkit-text-stroke: 1px var(--gold);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(212, 175, 55, 0.1); }
+            to { text-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+        }
+
+        .open-btn {
+            background: none; border: 1px solid var(--gold); color: var(--gold);
+            padding: 15px 45px; letter-spacing: 5px; cursor: pointer;
+            transition: 0.5s; text-transform: uppercase; font-size: 0.7rem; margin-top: 20px;
+        }
+
+        /* MAIN CONTENT */
+        #main-content { opacity: 0; transition: 1s; padding-top: 50px; }
+
+        .header-section { text-align: center; margin-bottom: 30px; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin: 0; font-weight: 700; }
+        
+        #timer {
+            font-family: 'Poppins', sans-serif; color: var(--gold);
+            font-size: 0.9rem; letter-spacing: 2px; margin-top: 15px;
+            background: var(--glass); display: inline-block;
+            padding: 12px 25px; border-radius: 5px; border: 1px solid var(--border);
+        }
+
+        nav { display: flex; justify-content: center; gap: 20px; margin: 40px 0; position: sticky; top: 20px; z-index: 100; }
+        .nav-link { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; padding: 12px 25px; background: var(--glass); backdrop-filter: blur(15px); border: 1px solid var(--border); border-radius: 50px; transition: 0.3s; }
+        .nav-link:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* THE LETTER */
+        .content-box { max-width: 800px; margin: 0 auto; display: none; padding: 20px; }
+        .letter-wrap { background: var(--glass); backdrop-filter: blur(25px); border: 1px solid var(--border); padding: 50px; border-radius: 15px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .letter-text { font-family: 'Playfair Display', serif; font-size: 1.3rem; line-height: 2; font-style: italic; }
+
+        /* THE GALLERY */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        .img-container { overflow: hidden; border-radius: 10px; aspect-ratio: 4/5; border: 1px solid var(--border); transition: 0.5s; position: relative; }
+        .gallery img { width: 100%; height: 100%; object-fit: cover; transition: 1s; }
+        .img-container:hover { transform: translateY(-10px); border-color: var(--gold); box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2); }
+        .img-container:hover img { transform: scale(1.1); }
+
+        footer { text-align: center; margin: 80px 0; font-size: 0.6rem; letter-spacing: 5px; opacity: 0.4; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-layer"></div>
+    <div id="cursor-trail"></div>
+
+    <div class="sticker" style="top: 10%; left: 5%; font-size: 5rem;">💌</div>
+    <div class="sticker" style="bottom: 15%; right: 5%; font-size: 6rem;">🌹</div>
+    <div class="sticker" style="top: 40%; right: 10%; font-size: 4rem;">✨</div>
+    <div class="sticker" style="bottom: 5%; left: 10%; font-size: 5rem;">🏹</div>
+
+    <div style="display:none">
+        <iframe id="audio-player" width="0" height="0" src="https://www.youtube.com/embed/rtOvBOTyX00?enablejsapi=1&autoplay=0" frameborder="0"></iframe>
+    </div>
+
+    <div class="music-player" onclick="toggleMusic()">
+        <span id="music-icon">🎵</span> <span id="music-text">PLAY MUSIC</span>
+    </div>
+
+    <div id="gate">
+        <div class="monogram">A</div>
+        <p style="letter-spacing: 10px; font-size: 0.6rem; opacity: 0.5; margin-top: 10px;">SINCE JUNE 04, 2024</p>
+        <button class="open-btn" onclick="openGift()">Experience The Love</button>
+    </div>
+
+    <div id="main-content">
+        <div class="header-section">
+            <p style="text-transform: uppercase; letter-spacing: 6px; font-size: 0.65rem; color: var(--gold); margin-bottom: 5px;">Our Story</p>
+            <h1>The Victory of Us</h1>
+            <div id="timer">Loading...</div>
+        </div>
+
+        <nav>
+            <div class="nav-link" onclick="showTab('letter')">The Letter</div>
+            <div class="nav-link" onclick="showTab('photos')">The Gallery</div>
+        </nav>
+
+        <div id="letter" class="content-box" style="display: block;">
+            <div class="letter-wrap">
+                <div class="letter-text">
+                    My dear Aks <span style="color: var(--rose);">💗</span>,<br><br>
+                    <strong>HAPPY 20 MONTHS INTO RELATIONSHIP</strong><br><br>
+                    I can't believe it's 20 months already.<br><br>
+                    Abhi bhi mujhe apni first meeting yaad aati h ..<br><br>
+                    The first ramp walk we took was so special to me .. I cannot comprehend I am so happy being with you.<br><br>
+                    Some days are off some are horrible but we still decided to stand for each other .. I consider this to be our victory ..<br><br>
+                    I want something beautiful from this relationship and I am hoping day in and out about this ..<br><br>
+                    I love you soo muchhh <span style="color: var(--rose);">💗</span>
+                    <br><br>
+                    <span style="float: right; font-style: normal; color: var(--gold); border-bottom: 1px solid var(--gold);">— Yours, PS</span>
+                    <div style="clear: both;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="photos" class="content-box">
+            <div class="gallery">
+                <div class="img-container"><img src="https://i.postimg.cc/Wh4B9Tnp/Whats-App-Image-2026-02-01-at-11-37-11-AM-(1).jpg"></div>
+                <div class="img-container"><img src="https://i.postimg.cc/Wh4B9Tn3/Whats-App-Image-2026-02-01-at-11-37-11-AM.jpg"></div>
+                <div class="img-container"><img src="https://i.postimg.cc/0bHLFFW8/Whats-App-Image-2026-02-01-at-11-37-12-AM.jpg"></div>
+                <div class="img-container"><img src="https://i.postimg.cc/N5PWSSJs/Whats-App-Image-2026-02-01-at-11-37-38-AM-(1).jpg"></div>
+                <div class="img-container"><img src="https://i.postimg.cc/HVPfRRZH/Whats-App-Image-2026-02-01-at-11-37-39-AM-(1).jpg"></div>
+                <div class="img-container"><img src="https://i.postimg.cc/ZCqGf4cS/Whats-App-Image-2026-02-01-at-12-14-04-PM.jpg"></div>
+                <div class="img-container"><img src="https://i.postimg.cc/qz7Pm4LM/Whats-App-Image-2026-02-01-at-12-14-05-PM.jpg"></div>
+                <div class="img-container"><img src="https://i.postimg.cc/PPqg6T4X/Whats-App-Image-2026-02-01-at-12-14-05-PM-(1).jpg"></div>
+            </div>
+        </div>
+
+        <footer>Built Forever &bull; PS &hearts; AKS</footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        var isPlaying = false;
+        function toggleMusic() {
+            const iframe = document.getElementById('audio-player');
+            const icon = document.getElementById('music-icon');
+            const text = document.getElementById('music-text');
+            if(!isPlaying) { iframe.src += "&autoplay=1"; icon.innerHTML = "⏸"; text.innerHTML = "PAUSE MUSIC"; isPlaying = true; }
+            else { iframe.src = iframe.src.replace("&autoplay=1", ""); icon.innerHTML = "🎵"; text.innerHTML = "PLAY MUSIC"; isPlaying = false; }
+        }
+
+        // GLITTER TRAIL LOGIC
+        const trail = document.getElementById('cursor-trail');
+        window.addEventListener('mousemove', (e) => {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = e.pageX + 'px';
+            sparkle.style.top = e.pageY + 'px';
+            trail.appendChild(sparkle);
+            setTimeout(() => { sparkle.style.transform = 'scale(0)'; sparkle.style.opacity = '0'; }, 100);
+            setTimeout(() => { sparkle.remove(); }, 800);
+        });
+
+        // TIMER LOGIC
+        const startDate = new Date("June 4, 2024 14:45:00").getTime();
+        setInterval(() => {
+            const diff = new Date().getTime() - startDate;
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById("timer").innerHTML = d + "D : " + h + "H : " + m + "M : " + s + "S";
+        }, 1000);
+
+        function openGift() {
+            document.getElementById('gate').style.transform = "translateY(-100%)";
+            setTimeout(() => {
+                document.getElementById('gate').style.display = "none";
+                document.getElementById('main-content').style.opacity = "1";
+                confetti({ particleCount: 200, spread: 80, origin: { y: 0.6 }, colors: ['#d4af37', '#ff4d6d', '#ffffff'] });
+            }, 1000);
+        }
+
+        function showTab(id) {
+            document.querySelectorAll('.content-box').forEach(b => b.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+    </script>
+</body>
+</html>
